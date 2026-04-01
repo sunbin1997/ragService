@@ -1,5 +1,7 @@
 package com.example.ragservice.domain.service;
 
-public interface DocumentRetriever {
-    RetrievalResponse retrieve(RetrievalRequest request);
+import java.util.List;
+import java.util.function.Function;
+
+public interface DocumentRetriever extends Function<Query, List<Document>> {
 }

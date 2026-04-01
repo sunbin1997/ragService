@@ -11,6 +11,8 @@ public class MlopsDocumentConfig {
     private String knowledgeBaseName;
     private String algorithm;
     private int topN;
+    private String authType; // 认证方式：base64
+    private String authHeaderName; // 认证的请求头名称
 
     public String getStaticKey() {
         return staticKey;
@@ -50,5 +52,21 @@ public class MlopsDocumentConfig {
 
     public void setTopN(int topN) {
         this.topN = topN;
+    }
+
+    public String getAuthType() {
+        return authType;
+    }
+
+    public void setAuthType(String authType) {
+        this.authType = authType;
+    }
+
+    public String getAuthHeaderName() {
+        return authHeaderName;
+    }
+
+    public void setAuthHeaderName(String authHeaderName) {
+        this.authHeaderName = authHeaderName;
     }
 }

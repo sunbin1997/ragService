@@ -1,13 +1,11 @@
 package com.example.ragservice.infra.retriever;
 
 import com.example.ragservice.domain.service.KnowledgeService;
-import com.example.ragservice.domain.service.Document;
-import com.example.ragservice.domain.service.RetrievalRequest;
-import com.example.ragservice.domain.service.RetrievalResponse;
-import com.example.ragservice.domain.service.SimpleRetrievalResponse;
 import com.example.ragservice.infra.config.MlopsDocumentConfig;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.example.ragservice.domain.service.Document;
+import com.example.ragservice.domain.service.Query;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -33,10 +31,9 @@ public class MlopsDocumentIRetriver implements KnowledgeService {
     }
 
     @Override
-    public RetrievalResponse retrieve(RetrievalRequest request) {
+    public List<Document> apply(Query query) {
         try {
-            List<Document> documents = recallDocuments(request.getQuery());
-            return new SimpleRetrievalResponse(documents);
+            return recallDocuments(query.getText());
         } catch (Exception e) {
             throw new RuntimeException("Failed to retrieve documents from MlopsDocument", e);
         }
@@ -46,7 +43,7 @@ public class MlopsDocumentIRetriver implements KnowledgeService {
         HttpHeaders headers = new HttpHeaders();
         // 将固定密钥进行base64编码后放入请求头
         String encodedKey = Base64.getEncoder().encodeToString(config.getStaticKey().getBytes());
-        headers.set("Authorization", "Basic " + encodedKey);
+        headers.set(config.getAuthHeaderName(), "Basic " + encodedKey);
         headers.set("Content-Type", "application/json");
 
         String requestBody = String.format(

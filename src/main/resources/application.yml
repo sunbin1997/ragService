@@ -1,0 +1,21 @@
+knowledgebase:
+  his1:
+    static-key: "12345"
+    token-url: "http://example.com/api/token"
+    recall-url: "http://example.com/api/recall/his1"
+    scene-code: "HIS_SCENE"
+    app-id: "HIS_APP"
+    top-n: 10
+  his2:
+    static-key: "67890"
+    token-url: "http://example.com/api/token2"
+    recall-url: "http://example.com/api/recall/his2"
+    scene-code: "HIS2_SCENE"
+    app-id: "HIS2_APP"
+    top-n: 10
+  mlops:
+    static-key: "mlops_key"
+    recall-url: "http://example.com/api/recall/mlops"
+    knowledge-base-name: "mlops_knowledge_base"
+    algorithm: "cosine_similarity"
+    top-n: 10
